@@ -1,4 +1,5 @@
 export const Footer = () => {
+  const year = new Date().getFullYear();
   return (
     <footer className="py-12 bg-foreground text-background">
       <div className="container mx-auto px-4">
@@ -39,7 +40,7 @@ export const Footer = () => {
         </div>
         
         <div className="mt-12 pt-8 border-t border-background/20 text-center text-background/60">
-          <p>&copy; 2024 DoLessWork. All rights reserved. Built with ❤️ for productivity.</p>
+          <p>&copy; {year} DoLessWork. All rights reserved. Built with ❤️ for productivity.</p>
         </div>
       </div>
     </footer>
