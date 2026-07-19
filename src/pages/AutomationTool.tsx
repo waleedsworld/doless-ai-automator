@@ -1,27 +1,23 @@
-import { useState } from "react";
 import { Navigation } from "@/components/Navigation";
+import { SkipLink } from "@/components/SkipLink";
 import { Footer } from "@/components/Footer";
+import { AutomationGenerator } from "@/components/AutomationGenerator";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ArrowRight, Zap, Clock, Target, CheckCircle, Play } from "lucide-react";
 
 const AutomationTool = () => {
-  const [taskInput, setTaskInput] = useState("");
-  const [isProcessing, setIsProcessing] = useState(false);
-
-  const handleSubmit = () => {
-    if (!taskInput.trim()) return;
-    setIsProcessing(true);
-    // Simulate processing
-    setTimeout(() => setIsProcessing(false), 2000);
+  const scrollToTool = () => {
+    document.getElementById("generator")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
     <div className="min-h-screen bg-background">
+      <SkipLink />
       <Navigation />
-      
+
+      <main id="main-content" tabIndex={-1}>
       {/* Hero Section */}
       <section className="pt-24 pb-16 px-4">
         <div className="container mx-auto max-w-7xl">
@@ -42,7 +38,7 @@ const AutomationTool = () => {
               </div>
               
               <div className="flex gap-4">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                <Button size="lg" onClick={scrollToTool} className="bg-primary hover:bg-primary/90 text-primary-foreground">
                   Try it
                 </Button>
                 <Button variant="outline" size="lg">
@@ -50,36 +46,10 @@ const AutomationTool = () => {
                 </Button>
               </div>
             </div>
-            
-            {/* Tool Interface Preview */}
-            <div className="bg-card border rounded-lg shadow-soft p-8 cursor-pointer hover:scale-105 transition-transform duration-300 hover:shadow-lg">
-              <div className="space-y-6">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
-                    <Zap className="w-4 h-4 text-primary-foreground" />
-                  </div>
-                  <h3 className="text-lg font-semibold">Smart Task Automation Generator</h3>
-                </div>
-                
-                <p className="text-sm text-muted-foreground">
-                  AI-powered tool for creating automated workflows
-                </p>
-                
-                <div className="space-y-4">
-                  <div>
-                    <label className="text-sm font-medium text-foreground block mb-2">
-                      Task Description
-                    </label>
-                    <div className="bg-muted/50 border rounded-md p-4 min-h-[120px] text-sm text-muted-foreground">
-                      Automate my weekly email newsletter process - collect content from various sources, format it into our template, add personalized subject lines, and schedule sends to different subscriber segments based on their preferences and time zones.
-                    </div>
-                  </div>
-                  
-                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                    Generate Automation
-                  </Button>
-                </div>
-              </div>
+
+            {/* Live, working generator */}
+            <div id="generator" className="scroll-mt-24">
+              <AutomationGenerator />
             </div>
           </div>
         </div>
@@ -366,7 +336,8 @@ const AutomationTool = () => {
           </div>
         </div>
       </section>
-      
+      </main>
+
       <Footer />
     </div>
   );
