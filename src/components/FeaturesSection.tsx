@@ -1,5 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Bot, Brain, MessageSquare, Globe, Shield, Search, Workflow, Zap, FileText, ArrowRight } from "lucide-react";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 export const FeaturesSection = () => {
   const features = [
@@ -62,18 +63,19 @@ export const FeaturesSection = () => {
   return (
     <section id="features" className="py-32 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center space-y-6 mb-20">
+        <ScrollReveal className="text-center space-y-6 mb-20">
           <h2 className="text-4xl md:text-5xl font-light text-foreground tracking-tight">
-            <span className="text-primary font-semibold">Core</span> Features
+            <span className="text-gradient font-semibold">Core</span> Features
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-light">
             Comprehensive <span className="text-primary font-medium">AI automation</span> for modern workflows
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {features.map((feature, index) => (
-            <Card key={index} className="border-0 shadow-soft bg-card hover:shadow-lg transition-all duration-300 group p-2">
+            <ScrollReveal key={index} delay={(index % 3) * 90}>
+            <Card className="border-0 shadow-soft bg-card group p-2 rounded-2xl hover-lift ring-sweep h-full">
               <div className="bg-background rounded-xl p-8 h-full">
                 <div className="space-y-6">
                   <div className="w-14 h-14 bg-primary/10 rounded-2xl flex items-center justify-center group-hover:bg-primary/20 transition-colors">
@@ -108,6 +110,7 @@ export const FeaturesSection = () => {
                 </div>
               </div>
             </Card>
+            </ScrollReveal>
           ))}
         </div>
       </div>
