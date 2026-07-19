@@ -1,132 +1,183 @@
 # DoLessWork — The Browser That Works For You 🤖
 
-> *Work smarter, not harder.* DoLessWork is the marketing site and product front-end for an
-> agentic, multi-agent AI browser that automates the boring parts of the web — searching,
-> analyzing, filling forms, and executing tasks — so you can go do literally anything else.
+<p align="center">
+  <a href="https://doless.work/"><img alt="Live site" src="https://img.shields.io/badge/live-doless.work-dc2626?style=flat-square&logo=cloudflare&logoColor=white"></a>
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white">
+  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-17%20passing-16a34a?style=flat-square&logo=vitest&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/license-personal%20%26%20educational-lightgrey?style=flat-square">
+</p>
 
-A fast, minimal, single-page-app style landing experience built with **Vite + React +
-TypeScript**, styled with **Tailwind CSS** and **shadcn/ui**. It is fully responsive
-(yes, it behaves on your phone now), animated where it counts, and refreshingly quick to
-load. Less clutter, more done. Hence the name.
+<p align="center">
+  <img alt="DoLessWork product demo" src="docs/media/demo.gif" width="820">
+</p>
+
+<p align="center">
+  <em>Work smarter, not harder — from landing hero to ROI math to the agent console, in one take.</em>
+</p>
+
+> **DoLessWork** is the marketing site and product front-end for an agentic, multi-agent AI
+> browser that automates the boring parts of the web — searching, analyzing, filling forms,
+> and executing tasks — so you can go do literally anything else. Fewer tabs. Less busywork.
+> More done. Hence the name.
+
+Built with **Vite + React + TypeScript**, styled with **Tailwind CSS** and **shadcn/ui**,
+fully responsive, animated where it counts, and fast enough that you'll do a double-take.
+It ships live at **[doless.work](https://doless.work/)**.
 
 ---
 
-## ✨ Features
+## 🚀 What's new in this release
 
-- **Hero + value proposition** — a clean, high-contrast landing hero that gets the pitch across in one breath.
+This round turned a pretty landing page into an interactive product. The headliners:
+
+| New | What it does |
+|-----|--------------|
+| 🪄 **Smart Task Automation Generator** | Describe a repetitive task in plain English on **`/automation-tool`** and get a structured, runnable workflow back — trigger, steps, and outcome. Ships with one-click presets (*Newsletter*, *Invoices*, *Onboarding*) so you can watch it think in two clicks. |
+| 📈 **Interactive ROI Calculator** | The new **`/savings-calculator`** page lets teams drag sliders for tasks, time, headcount and hourly cost, then watches dollars, hours, workdays and "full-time roles freed" **count up in real time** next to a live savings chart. |
+| ⚡ **Route-level code splitting** | The landing route no longer drags every page's JavaScript along for the ride — secondary pages (and heavy deps like the charting lib) load on demand behind an accessible loading state. First paint got a lot lighter. |
+| ♿ **Accessibility pass** | Skip-to-content link, labelled landmarks, `aria-*` on the mobile menu and hero, focus-visible states, and `motion-reduce` fallbacks for every animation. |
+| 🎨 **UI polish** | Ambient hero glow + dot-grid backdrop, gradient headline, scroll-reveal sections, and hover-lift feature cards — motion that respects `prefers-reduced-motion`. |
+| 🧪 **A test suite** | 17 Vitest + Testing-Library unit/component tests, a Playwright smoke spec, and a GitHub Actions CI pipeline that builds and tests every push. |
+| 🧬 **A/B hero variants** | A lightweight variant hook serves an alternate hero (`?v=b`) for conversion experiments — see [`docs/AB-VARIANTS.md`](docs/AB-VARIANTS.md). |
+| 📱 **PWA + SEO** | Web manifest, maskable icons, `sitemap.xml`, `robots.txt`, and rich social meta tags. |
+
+---
+
+## 📸 Screenshots
+
+<p align="center">
+  <img alt="Landing hero" src="docs/media/home-desktop.png" width="800">
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img alt="Smart Task Automation Generator" src="docs/media/automation-tool-desktop.png"></td>
+    <td width="50%"><img alt="Interactive ROI Calculator" src="docs/media/savings-calculator-desktop.png"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>🪄 Smart Task Automation Generator</sub></td>
+    <td align="center"><sub>📈 Interactive ROI Calculator</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img alt="Agent browser console" src="docs/media/browser-desktop.png"></td>
+    <td width="50%" align="center"><img alt="Mobile landing" src="docs/media/home-mobile.png" width="240"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>🖥️ Agent browser console</sub></td>
+    <td align="center"><sub>📱 Responsive on mobile</sub></td>
+  </tr>
+</table>
+
+---
+
+## ✨ Full feature list
+
+- **Hero + value proposition** — high-contrast landing hero with an ambient glow, gradient headline, and a punchy one-breath pitch.
+- **Smart Task Automation Generator** — natural-language → structured workflow, with preset examples.
+- **Interactive ROI Calculator** — real-time count-up metrics and a live savings chart driven by sliders.
+- **Agent browser console** — a two-column chat + workspace layout that previews the multi-agent experience.
 - **Feature grid** — Web Automation, Multi-Agent System, Natural Commands, Enterprise Ready, Secure & Compliant, Research Copilot, Smart Memory, System Control, and Content Generation.
-- **"Why DoLessWork" section** — the case for handing your browser tabs a brain.
-- **Testimonials + Beta Testing** — social proof and a public-beta sign-up hook.
-- **Multi-page routing** — dedicated `/about`, `/automation-tool`, `/browser`, and `/gesture-control` pages via React Router.
-- **Gesture Control demo** — an interactive panel showing off hands-free control concepts.
-- **Mobile navigation** — a proper hamburger menu so the nav actually works on small screens.
-- **Design system** — HSL design tokens, soft shadows, and a tidy red-on-white minimal aesthetic living in `src/index.css` and `tailwind.config.ts`.
+- **"Why DoLessWork", Testimonials & Beta Testing** — the case, the social proof, and the sign-up hook.
+- **Gesture Control demo** — an interactive hands-free control concept panel.
+- **Multi-page routing** — `/about`, `/automation-tool`, `/browser`, `/savings-calculator`, `/gesture-control` via React Router, code-split.
+- **Mobile navigation** — a real hamburger menu with proper ARIA wiring.
+- **Design system** — HSL design tokens, soft shadows, and a tidy red-on-white minimal aesthetic in `src/index.css` and `tailwind.config.ts`.
 
 ---
 
 ## 🧰 Tech Stack
 
-| Layer      | Tooling                                    |
-|------------|--------------------------------------------|
-| Build      | Vite 5                                      |
-| Language   | TypeScript 5                                |
-| UI         | React 18, shadcn/ui (Radix primitives)      |
-| Styling    | Tailwind CSS 3, tailwindcss-animate         |
-| Routing    | React Router 6                              |
-| Data/Forms | TanStack Query, React Hook Form, Zod        |
-| Icons      | lucide-react                                |
+| Layer       | Tooling                                                        |
+|-------------|----------------------------------------------------------------|
+| Build       | Vite 5                                                         |
+| Framework   | React 18 + TypeScript 5                                        |
+| Styling     | Tailwind CSS 3 + shadcn/ui (Radix primitives)                 |
+| Routing     | React Router 6 (lazy, code-split routes)                       |
+| Data/forms  | TanStack Query · React Hook Form + Zod                         |
+| Charts      | Recharts                                                       |
+| Icons       | lucide-react                                                   |
+| Testing     | Vitest · Testing Library · Playwright                          |
+| CI          | GitHub Actions                                                 |
+| Hosting     | Cloudflare Pages → [doless.work](https://doless.work/)         |
 
 ---
 
-## 🚀 Getting Started (beginner-friendly, copy-paste ready)
+## 🏁 Getting started (beginner-friendly)
 
-### 1. Prerequisites
+You need **Node.js 18+** and npm. That's the whole shopping list.
 
-You only need **Node.js** (which ships with **npm**). Version **18 or newer** is recommended.
-
-- Don't have Node? Grab it from [nodejs.org](https://nodejs.org/) or, better, use
-  [nvm](https://github.com/nvm-sh/nvm#installing-and-updating):
-  ```sh
-  nvm install 20
-  nvm use 20
-  ```
-- Check it worked:
-  ```sh
-  node -v   # should print v18.x or higher
-  npm -v
-  ```
-
-### 2. Clone and install
-
-```sh
-# Clone the repository
+```bash
+# 1. Clone it
 git clone https://github.com/waleedsworld/doless-ai-automator.git
-
-# Step into the project
 cd doless-ai-automator
 
-# Install dependencies
+# 2. Install the dependencies (grab a coffee, it's quick)
 npm install
-```
 
-### 3. Run the dev server
-
-```sh
+# 3. Fire up the dev server
 npm run dev
+# → open http://localhost:8080/
 ```
 
-Vite will print a local URL (default **http://localhost:8080**). Open it in your browser and
-you're off. The server hot-reloads as you edit — no manual refresh required.
+That's it — hot-reload is on, so edit a file and watch the browser catch up.
 
-### 4. Build for production
+### Handy scripts
 
-```sh
-npm run build     # outputs an optimized static site to dist/
-npm run preview   # serves the built site locally to sanity-check it
-```
-
-The contents of `dist/` are plain static files — deploy them to any static host
-(Cloudflare Pages, Netlify, Vercel, GitHub Pages, an S3 bucket, your fridge...).
+| Command | What it does |
+|---------|--------------|
+| `npm run dev` | Start the Vite dev server on `:8080` |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the built site locally |
+| `npm test` | Run the Vitest unit/component suite |
+| `npm run test:e2e` | Run the Playwright smoke tests |
+| `npm run lint` | Lint the codebase |
 
 ---
 
-## 📁 Project Structure
+## 🧬 A/B hero variants
+
+DoLessWork ships two landing heroes and a tiny `useVariant` hook to pick between them —
+handy for conversion experiments. Append `?v=b` to the URL to force the alternate hero, or
+let the hook assign one. Full details live in **[`docs/AB-VARIANTS.md`](docs/AB-VARIANTS.md)**.
 
 ```
-doless-ai-automator/
-├── public/              # favicons, logo, static assets
-├── src/
-│   ├── components/      # HeroSection, FeaturesSection, Navigation, Footer, ...
-│   │   └── ui/          # shadcn/ui primitives
-│   ├── hooks/           # use-mobile, useGestureControl, use-toast
-│   ├── pages/           # Index, About, AutomationTool, Browser, GestureControl, NotFound
-│   ├── lib/             # utilities
-│   ├── App.tsx          # router + providers
-│   └── main.tsx         # entry point
-├── index.html
-├── tailwind.config.ts
-└── vite.config.ts
+https://doless.work/?v=a   # control hero
+https://doless.work/?v=b   # variant hero
 ```
 
 ---
 
-## 🖼️ Screenshots
+## 📁 Project structure
 
-![DoLessWork landing hero](docs/media/home-desktop.png)
-
-![DoLessWork features section](docs/media/features-desktop.png)
-
-![DoLessWork on mobile](docs/media/home-mobile.png)
+```
+src/
+├── components/        # HeroSection, FeaturesSection, Navigation, AutomationGenerator, …
+│   └── ui/            # shadcn/ui primitives
+├── hooks/             # useVariant, use-count-up, useGestureControl, use-mobile
+├── lib/               # workflowGenerator (the automation brain), utils
+├── pages/             # Index, AutomationTool, SavingsCalculator, Browser, About, …
+├── test/              # Vitest setup + render helpers
+└── App.tsx            # lazy, code-split routes
+docs/
+├── media/             # demo gif + screenshots
+└── AB-VARIANTS.md     # A/B experiment notes
+```
 
 ---
 
-## 🌐 Live demo
+## 🚢 Deployment
 
-Live demo — deploying soon.
+The production site auto-deploys to **Cloudflare Pages** at
+[doless.work](https://doless.work/) on every push to the source repo's production branch.
+Build command: `npm install && npm run build` · Output directory: `dist/`. An SPA
+`_redirects` rule keeps deep links (like `/savings-calculator`) from 404-ing on refresh.
 
 ---
 
-## 📜 License
+## 📄 License
 
-Released for personal and educational use. All product names and branding are part of the
-DoLessWork concept. Do more by doing less. 🛋️
+Personal & educational use. This is a genuine product front-end for DoLessWork — please
+don't ship it as your own. But do poke around, learn from it, and, well… do less work. 🎈
