@@ -5,6 +5,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Send, Bot, User, Play, Pause, Square, RotateCcw, Home, Settings, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { SkipLink } from "@/components/SkipLink";
 
 interface Message {
   id: number;
@@ -75,18 +76,19 @@ const Browser = () => {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
+      <SkipLink />
       {/* Minimal Header */}
-      <header className="border-b border-border bg-card px-4 py-2 flex items-center justify-between">
+      <header className="border-b border-border bg-card px-3 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2">
         {/* Left side - Project name with dropdown */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 min-w-0">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex items-center gap-2 font-semibold text-foreground hover:bg-accent">
-                <div className="w-6 h-6 bg-primary rounded flex items-center justify-center">
+              <Button variant="ghost" className="flex items-center gap-2 font-semibold text-foreground hover:bg-accent px-2 sm:px-3 min-w-0">
+                <div className="w-6 h-6 bg-primary rounded flex items-center justify-center flex-shrink-0">
                   <span className="text-primary-foreground text-xs font-bold">D</span>
                 </div>
-                DoLessWork Browser
-                <ChevronDown className="w-4 h-4" />
+                <span className="truncate">DoLessWork Browser</span>
+                <ChevronDown className="w-4 h-4 flex-shrink-0" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-56">
@@ -103,37 +105,42 @@ const Browser = () => {
         </div>
 
         {/* Right side - Controls */}
-        <div className="flex items-center gap-2">
-          <Button 
-            variant="outline" 
+        <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+          <Button
+            variant="outline"
             size="sm"
             onClick={handleStop}
-            className="text-red-600 border-red-200 hover:bg-red-50"
+            aria-label="Stop"
+            className="text-red-600 border-red-200 hover:bg-red-50 px-2 sm:px-3"
           >
-            <Square className="w-4 h-4 mr-1" />
-            Stop
+            <Square className="w-4 h-4 sm:mr-1" />
+            <span className="hidden sm:inline">Stop</span>
           </Button>
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="sm"
             onClick={handlePause}
+            aria-label={isRunning ? 'Pause' : 'Resume'}
+            className="px-2 sm:px-3"
           >
-            {isRunning ? <Pause className="w-4 h-4 mr-1" /> : <Play className="w-4 h-4 mr-1" />}
-            {isRunning ? 'Pause' : 'Resume'}
+            {isRunning ? <Pause className="w-4 h-4 sm:mr-1" /> : <Play className="w-4 h-4 sm:mr-1" />}
+            <span className="hidden sm:inline">{isRunning ? 'Pause' : 'Resume'}</span>
           </Button>
-          <Button 
-            variant="outline" 
+          <Button
+            variant="outline"
             size="sm"
             onClick={handleClear}
+            aria-label="Clear"
+            className="px-2 sm:px-3"
           >
-            <RotateCcw className="w-4 h-4 mr-1" />
-            Clear
+            <RotateCcw className="w-4 h-4 sm:mr-1" />
+            <span className="hidden sm:inline">Clear</span>
           </Button>
-          <Button 
-            variant="default" 
+          <Button
+            variant="default"
             size="sm"
             onClick={handleSubmitTask}
-            className="bg-primary text-primary-foreground"
+            className="bg-primary text-primary-foreground whitespace-nowrap"
           >
             Submit Task
           </Button>
@@ -141,9 +148,10 @@ const Browser = () => {
       </header>
 
       {/* Main Content - Two Column Layout */}
-      <div className="flex-1 flex">
+      <div id="main-content" tabIndex={-1} role="main" className="flex-1 flex flex-col lg:flex-row min-h-0">
+
         {/* Chat Interface - Left Column */}
-        <div className="w-80 border-r border-border bg-card flex flex-col">
+        <div className="w-full lg:w-80 border-b lg:border-b-0 lg:border-r border-border bg-card flex flex-col min-h-0 h-[60vh] lg:h-auto">
           <div className="p-4 border-b border-border">
             <h2 className="text-lg font-semibold text-foreground">AI Assistant</h2>
             <p className="text-sm text-muted-foreground">Chat with your automation helper</p>
@@ -189,8 +197,8 @@ const Browser = () => {
         </div>
 
         {/* Browser Preview - Right Column */}
-        <div className="flex-1 bg-background">
-          <div className="w-full h-full bg-gradient-to-br from-muted/20 to-muted/40 flex items-center justify-center">
+        <div className="flex-1 bg-background min-h-[40vh]">
+          <div className="w-full h-full bg-gradient-to-br from-muted/20 to-muted/40 flex items-center justify-center p-6">
             <div className="text-center">
               <div className="w-32 h-32 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Bot className="w-16 h-16 text-primary" />

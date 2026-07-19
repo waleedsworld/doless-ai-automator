@@ -1,5 +1,6 @@
 import React from 'react';
 import { Navigation, Header } from '@/components/Navigation';
+import { SkipLink } from '@/components/SkipLink';
 import { GestureControlPanel } from '@/components/GestureControlPanel';
 import { Footer } from '@/components/Footer';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,10 +10,11 @@ import { Hand, Zap, Plane, Target } from 'lucide-react';
 const GestureControl = () => {
   return (
     <div className="min-h-screen bg-background">
+      <SkipLink />
       <Navigation />
       <Header />
-      
-      <main className="container mx-auto px-4 py-12">
+
+      <main id="main-content" tabIndex={-1} className="container mx-auto px-4 py-12">
         {/* Hero Section */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-soft border border-primary/20 rounded-full text-primary text-sm font-medium mb-6">

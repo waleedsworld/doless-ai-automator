@@ -1,6 +1,7 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { Header } from "@/components/Navigation";
+import { SkipLink } from "@/components/SkipLink";
 
 const NotFound = () => {
   const location = useLocation();
@@ -14,8 +15,9 @@ const NotFound = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SkipLink />
       <Header />
-      <div className="flex items-center justify-center min-h-[calc(100vh-80px)]">
+      <div id="main-content" role="main" className="flex items-center justify-center min-h-[calc(100vh-80px)]">
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-4 text-foreground">404</h1>
           <p className="text-xl text-muted-foreground mb-4">Oops! Page not found</p>

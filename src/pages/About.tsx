@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ArrowRight, Target, Users, Lightbulb, Globe, BookOpen, Palette, Heart, Shield, ExternalLink } from "lucide-react";
 import { Header } from "@/components/Navigation";
+import { SkipLink } from "@/components/SkipLink";
 import { useState } from "react";
 
 const About = () => {
@@ -9,7 +10,9 @@ const About = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SkipLink />
       <Header />
+      <main id="main-content" tabIndex={-1}>
       {/* Hero Section */}
       <section className="pt-40 pb-32 px-4">
         <div className="container mx-auto max-w-5xl text-center">
@@ -195,6 +198,7 @@ const About = () => {
           </Button>
         </div>
       </section>
+      </main>
     </div>
   );
 };
